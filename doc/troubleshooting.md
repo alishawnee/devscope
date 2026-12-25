@@ -9,6 +9,7 @@
 | No calls in the Network inspector | Add the interceptors to every `Dio`, including ones created later, or record other clients with `DebugNetworkRecorder`. |
 | Empty State tool | Watch your state. With Riverpod, add the observer to the root `ProviderScope`. |
 | My crash handler stopped working | Set `FlutterError.onError` and `PlatformDispatcher.onError` before `DevScope.configure`. The kit wraps them. |
+| The Android build asks for a higher `compileSdk` | permission_handler needs it. Set the number the error names in `android/app/build.gradle.kts`, for example `compileSdk = 37`. |
 | A permission shows as denied on iOS | Enable its macro in the `Podfile`. |
 | Personal data appears in a value | Add the field to `redaction`, or give the model its own `toString()`. |
 | No Mocks tool | Set `DevScopeConfig.mocks` (or call `DevMocks.instance.configure`), and check that `mocks` is not in `hiddenModuleIds`. |

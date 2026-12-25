@@ -6,7 +6,7 @@ name: CI
 
 on:
   push:
-    branches: [main, pubdev-release]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -90,10 +90,15 @@ jobs:
           channel: stable
           cache: true
       # The example keeps no platform folders: the Android one is made here.
+      # permission_handler_android needs compileSdk 37, above the one Flutter
+      # sets; grep fails the step if the line to change is no longer there.
       - name: Build the example in release mode
         working-directory: example
         run: |
           flutter create --platforms=android --project-name devscope_example .
+          gradle=android/app/build.gradle.kts
+          sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 37/' "$gradle"
+          grep -q 'compileSdk = 37' "$gradle"
           flutter build apk --release
       - name: Check the APK
         run: >-
