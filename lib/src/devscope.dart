@@ -221,7 +221,12 @@ abstract final class DevScope {
   /// [dio] is kept. Does nothing when the kit is off (always in release
   /// builds). See [dioInterceptors] for what each one does.
   static void addDioInterceptors(Dio dio) {
-    if (!DebugKit.isEnabled) return;
+    // Not an early return: the release compiler kept the interceptors that
+    // came after one (tool/check_release_excludes_debug_kit.sh).
+    if (DebugKit.isEnabled) _addDioInterceptors(dio);
+  }
+
+  static void _addDioInterceptors(Dio dio) {
     final interceptors = dio.interceptors;
     bool has<T>() => interceptors.any((interceptor) => interceptor is T);
     if (!has<DebugNetworkCaptureInterceptor>()) {
