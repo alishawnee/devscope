@@ -16,6 +16,9 @@ any state management, any router and any HTTP client, has no backend, and
 sends nothing anywhere.
 
 <p>
+  <img src="doc/screenshots/demo.gif" width="260" alt="Turning on mocks in the panel: the same request answers 404, then 200 from a mock">
+</p>
+<p>
   <img src="doc/screenshots/home.png" width="200" alt="Debug panel home">
   <img src="doc/screenshots/network_inspector.png" width="200" alt="Network inspector">
   <img src="doc/screenshots/network_call.png" width="200" alt="A network call, masked">
