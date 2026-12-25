@@ -17,3 +17,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+
+flutter:
+  # The panel's icons are Material icons; without this they show as "?".
+  uses-material-design: true
