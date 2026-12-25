@@ -81,16 +81,20 @@ Set up the devscope package (an in-app debug panel) in this Flutter app.
    (devscope needs 3.44 or later), the state management, the router, the
    HTTP clients, any existing navigator key, and every entry point (main.dart,
    main_dev.dart...). If the Flutter version is too old, stop and tell me.
+   Run `flutter analyze` and `flutter test` too, to know what fails already.
 2. Run `flutter pub add devscope`, then `dart run devscope:setup`. The
    command writes files to lib/core/debug/devscope/ and never edits mine.
 3. Read lib/core/debug/devscope/README.md. It lists the steps left for this
    app. Show me the edits you plan, and wait for my OK.
-4. Apply them, with these rules:
+4. Apply them, with these rules (where that README differs, these win):
    - Keep my own navigator key, observers, builder and interceptors. Add
-     devscope next to them, never in their place.
-   - Call configureDevScope() first in main(), but after my own
-     ensureInitialized() if I use a custom binding, and after I set
-     Bloc.observer or my own error handlers.
+     devscope next to them, never in their place. If I have a navigator key,
+     call configureDevScope(navigatorKey: myKey), and still add
+     devScopeNavigatorObservers(). If I have a builder, call
+     devScopeBuilder(context, child) inside it, around the child.
+   - Call configureDevScope() early in main(), before runApp(), but after any
+     ensureInitialized() and after I set Bloc.observer, FlutterError.onError
+     or PlatformDispatcher.onError: devscope wraps them.
    - Call addDevScopeInterceptors(dio) on every Dio, after my interceptors.
    - For package:http or another client, record the calls with
      DebugNetworkRecorder, as in
@@ -98,12 +102,14 @@ Set up the devscope package (an in-app debug panel) in this Flutter app.
    - Do not remove the DebugKit.isEnabled checks, and do not set
      DEVSCOPE_QA_BUILD: devscope must stay out of release builds.
    - Do not change anything unrelated.
-5. Run `flutter analyze` and `flutter test`, and fix what your changes broke.
+5. Run `flutter analyze` and `flutter test` again, and fix what your changes
+   broke.
 6. Finish with a short summary: the files you changed, what is connected
    (network, state, navigation), and what I still have to do by hand. Tell me
    to run the app in debug mode and tap the bug button or shake the device.
 
 Setup guide: https://github.com/alishawnee/devscope/blob/main/doc/setup.md
+Problems: https://github.com/alishawnee/devscope/blob/main/doc/troubleshooting.md
 ```
 
 Prefer to do it yourself? Follow the quick start.
