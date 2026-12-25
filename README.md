@@ -68,6 +68,46 @@ flutter pub add devscope
 
 Requires Flutter 3.44 or later (Dart 3.12).
 
+## Set up with AI
+
+Copy this prompt into your AI coding assistant (Claude Code, Cursor,
+Copilot...), opened in your app's folder. It checks what your app uses, runs
+the setup command, and shows you its edits before it makes them.
+
+```text
+Set up the devscope package (an in-app debug panel) in this Flutter app.
+
+1. Look at the project first and tell me what you found: the Flutter version
+   (devscope needs 3.44 or later), the state management, the router, the
+   HTTP clients, any existing navigator key, and every entry point (main.dart,
+   main_dev.dart...). If the Flutter version is too old, stop and tell me.
+2. Run `flutter pub add devscope`, then `dart run devscope:setup`. The
+   command writes files to lib/core/debug/devscope/ and never edits mine.
+3. Read lib/core/debug/devscope/README.md. It lists the steps left for this
+   app. Show me the edits you plan, and wait for my OK.
+4. Apply them, with these rules:
+   - Keep my own navigator key, observers, builder and interceptors. Add
+     devscope next to them, never in their place.
+   - Call configureDevScope() first in main(), but after my own
+     ensureInitialized() if I use a custom binding, and after I set
+     Bloc.observer or my own error handlers.
+   - Call addDevScopeInterceptors(dio) on every Dio, after my interceptors.
+   - For package:http or another client, record the calls with
+     DebugNetworkRecorder, as in
+     https://github.com/alishawnee/devscope/blob/main/doc/networking.md
+   - Do not remove the DebugKit.isEnabled checks, and do not set
+     DEVSCOPE_QA_BUILD: devscope must stay out of release builds.
+   - Do not change anything unrelated.
+5. Run `flutter analyze` and `flutter test`, and fix what your changes broke.
+6. Finish with a short summary: the files you changed, what is connected
+   (network, state, navigation), and what I still have to do by hand. Tell me
+   to run the app in debug mode and tap the bug button or shake the device.
+
+Setup guide: https://github.com/alishawnee/devscope/blob/main/doc/setup.md
+```
+
+Prefer to do it yourself? Follow the quick start.
+
 ## Quick start (60 seconds)
 
 A complete `lib/main.dart`. Run it in debug mode, then tap the bug button
