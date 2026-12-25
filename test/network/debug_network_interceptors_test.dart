@@ -1,11 +1,10 @@
 import 'dart:typed_data';
 
-import 'package:dio/dio.dart';
-import 'package:flutter_test/flutter_test.dart';
-
 import 'package:devscope/devscope.dart';
 import 'package:devscope/src/network/capture/debug_network_log.dart';
 import 'package:devscope/src/network/models/debug_network_call.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 import '../utils/test_logger.dart';
 

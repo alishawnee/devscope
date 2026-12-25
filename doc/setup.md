@@ -91,7 +91,7 @@ writes:
 
 ```
 lib/core/debug/devscope/
-├── devscope_setup.dart        configureDevScope(), navigator key, builder, observers
+├── devscope_setup.dart            configureDevScope(), navigator key, builder, observers
 ├── app_debug_modules.dart         your own tools (empty to start)
 ├── app_debug_quick_actions.dart   your quick actions (empty to start)
 ├── debug_provider_observer.dart   only with Riverpod 2 or 3
