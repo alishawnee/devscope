@@ -1,0 +1,57 @@
+{
+  "mappings": [
+    {
+      "name": "items.get / missing",
+      "priority": 16,
+      "request": {
+        "method": "GET",
+        "urlPathTemplate": "/v1/items/{id}",
+        "pathParameters": {
+          "id": {
+            "equalTo": "0"
+          }
+        }
+      },
+      "response": {
+        "status": 404,
+        "jsonBody": {
+          "error": "not_found"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "metadata": {
+        "dev": {
+          "endpoint": "items.get",
+          "response": "missing"
+        }
+      }
+    },
+    {
+      "name": "items.get / ok",
+      "priority": 17,
+      "request": {
+        "method": "GET",
+        "urlPathTemplate": "/v1/items/{id}"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Item": "{{request.path.id}}"
+        },
+        "body": "{\"id\":\"{{request.path.id}}\",\"count\":{{randomInt lower=1 upper=4}},\"phone\":\"964-7700000001\",\"at\":\"{{now offset='5 minutes'}}\"}",
+        "transformers": [
+          "response-template"
+        ]
+      },
+      "metadata": {
+        "dev": {
+          "endpoint": "items.get",
+          "response": "ok"
+        }
+      }
+    }
+  ]
+}

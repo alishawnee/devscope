@@ -1,0 +1,9 @@
+id: static.asset
+request:
+  method: GET
+  pathPattern: '/static/(?<file>[a-z0-9_\-]+)\.txt'
+responses:
+  - name: ok
+    headers:
+      Content-Type: text/plain
+    body: "Fake file {{request.pathParams.file}}"

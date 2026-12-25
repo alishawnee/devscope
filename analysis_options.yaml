@@ -1,0 +1,20 @@
+include: package:flutter_lints/flutter.yaml
+
+# Flutter 3.47+ deprecates `package:flutter/material.dart` and
+# `cupertino.dart` in favour of `material_ui`/`cupertino_ui`; the kit still
+# supports Flutter 3.44 (the pubspec floor), which has neither. Each of those
+# imports carries `// ignore: deprecated_member_use`, so every other
+# deprecation is still reported. Move to `material_ui` once the floor is
+# 3.47 or later.
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  exclude:
+    - build/**
+
+linter:
+  rules:
+    directives_ordering: true

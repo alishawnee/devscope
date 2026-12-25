@@ -1,0 +1,21 @@
+id: pin
+request:
+  method: POST
+  path: /v1/pin
+state: attempts
+responses:
+  - name: locked
+    status: 423
+    when:
+      state: {attempts: {greaterThan: 1}}
+    body: {error: locked}
+  - name: ok
+    when:
+      body: {pin: "1234"}
+    body: {ok: true}
+    setState: reset
+  - name: wrong
+    status: 401
+    body:
+      attempt: "{{json state.attempts}}"
+    setState: increment

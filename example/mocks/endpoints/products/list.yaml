@@ -1,0 +1,11 @@
+id: products.list
+request:
+  method: [GET, HEAD]
+  path: /v1/products
+responses:
+  - name: empty
+    when:
+      query: {category: none}
+    body: {items: [], page: 1, total: 0}
+  - name: ok
+    bodyFile: bodies/products.json

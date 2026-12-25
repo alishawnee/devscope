@@ -1,0 +1,28 @@
+{
+  "mappings": [
+    {
+      "name": "health / ok",
+      "priority": 10,
+      "request": {
+        "method": "GET",
+        "urlPath": "/health"
+      },
+      "response": {
+        "status": 200,
+        "jsonBody": {
+          "status": "up"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "fixedDelayMilliseconds": 250
+      },
+      "metadata": {
+        "dev": {
+          "endpoint": "health",
+          "response": "ok"
+        }
+      }
+    }
+  ]
+}

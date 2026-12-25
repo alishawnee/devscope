@@ -1,0 +1,22 @@
+id: orders.create
+request:
+  method: POST
+  path: /v1/orders
+responses:
+  - name: out_of_stock
+    status: 409
+    when:
+      body:
+        "items[0].sku": SKU-0
+    body: {error: out_of_stock, sku: "{{request.body.items[0].sku}}"}
+  - name: created
+    status: 201
+    headers:
+      Location: "/v1/orders/{{seq}}"
+    body:
+      id: "{{json seq}}"
+      status: pending
+      createdAt: "{{now}}"
+      items: "{{json request.body.items}}"
+  - name: timeout
+    fault: timeout

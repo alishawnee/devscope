@@ -1,0 +1,22 @@
+# A FAKE shop API for devscope's mocks: every value here is made up.
+# Copy this folder into your app as `mocks/` and replace it with your API.
+version: 1
+name: Shop API (fake)
+defaults:
+  delay: {min: 50ms, max: 150ms}
+  status: 200
+  headers:
+    Content-Type: application/json
+server:
+  port: 8080
+  host: 127.0.0.1
+  cors: true
+unmatched: passthrough
+redaction: strict
+fake:
+  phone: "964-7700000001"
+  name: Test Shop
+  otp: "000000"
+  pin: "1234"
+  email: buyer@example.com
+allow: []

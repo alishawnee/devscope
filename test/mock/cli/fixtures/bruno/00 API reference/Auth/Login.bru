@@ -1,0 +1,91 @@
+meta {
+  name: Login
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/{{apiVersion}}/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "phone": "{{phone}}",
+    "password": "{{password}}"
+  }
+}
+
+example {
+  name: Success
+  description: The user signed in.
+
+  request: {
+    url: {{baseUrl}}/{{apiVersion}}/auth/login
+    method: post
+    headers: {
+      Content-Type: application/json
+    }
+
+    body:json: {
+      {
+        "phone": "+9647814926305"
+      }
+    }
+  }
+
+  response: {
+    headers: {
+      Content-Type: application/json
+      Set-Cookie: session=s3cr3tSessi0nValue; HttpOnly
+      X-Trace: abc
+    }
+
+    status: {
+      code: 200
+      text: OK
+    }
+
+    body: {
+      type: json
+      content: '''
+        {
+          "token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI5OTgifQ.c2lnbmF0dXJlLXZhbHVl",
+          "user": {
+            "name": "Layla",
+            "phone": "+9647814926305",
+            "email": "layla.hassan@shopmail.net"
+          },
+          "next": "{{baseUrl}}/home"
+        }
+      '''
+    }
+  }
+}
+
+example {
+  name: Wrong password
+  request: {
+    url: {{baseUrl}}/{{apiVersion}}/auth/login
+    method: post
+  }
+
+  response: {
+    status: {
+      code: 401
+      text: Unauthorized
+    }
+
+    body: {
+      type: json
+      content: '''
+        {"error": "wrong_password"}
+      '''
+    }
+  }
+}

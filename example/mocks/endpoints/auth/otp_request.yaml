@@ -1,0 +1,21 @@
+id: auth.otp_request
+description: Sends a one-time code to the phone number.
+request:
+  method: POST
+  path: /v1/auth/otp/request
+responses:
+  - name: bad_phone
+    status: 400
+    when:
+      body:
+        phone: {notMatches: '^964-7[0-9]{9}$'}
+    body: {error: invalid_phone, message: Use the format 964-7XXXXXXXXX.}
+  - name: ok
+    headers:
+      X-Request-Id: "{{uuid}}"
+    body:
+      requestId: "{{uuid}}"
+      phone: "{{request.body.phone}}"
+      expiresAt: "{{now plus=5m}}"
+      resendInSeconds: 60
+    setState: {otp_attempts: reset}

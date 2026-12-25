@@ -1,0 +1,2 @@
+name: Happy path
+description: Every endpoint answers its first matching response.

@@ -1,0 +1,8 @@
+id: health
+request:
+  method: GET
+  path: /health
+responses:
+  - name: ok
+    delay: 250ms
+    body: {status: up}

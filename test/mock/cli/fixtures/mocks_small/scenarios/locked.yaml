@@ -1,0 +1,5 @@
+name: Locked
+description: Two wrong PINs were already typed.
+state: {attempts: 2}
+force:
+  health: ok

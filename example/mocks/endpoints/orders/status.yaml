@@ -1,0 +1,13 @@
+id: orders.status
+description: "Polling: pending twice, then shipped."
+request:
+  method: GET
+  path: /v1/orders/{orderId}/status
+response_order: sequence
+responses:
+  - name: pending
+    body: {orderId: "{{request.pathParams.orderId}}", status: pending}
+  - name: pending_again
+    body: {orderId: "{{request.pathParams.orderId}}", status: pending}
+  - name: shipped
+    body: {orderId: "{{request.pathParams.orderId}}", status: shipped}

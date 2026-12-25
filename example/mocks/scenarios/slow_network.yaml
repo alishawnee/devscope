@@ -1,0 +1,5 @@
+name: Slow network
+description: Every response takes 2 seconds, and creating an order times out.
+delay: 2s
+force:
+  "POST /v1/orders": timeout

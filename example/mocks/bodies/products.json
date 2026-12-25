@@ -1,0 +1,9 @@
+{
+  "items": [
+    {"id": 1, "name": "Sample mug", "price": {"amount": 2500, "currency": "IQD"}},
+    {"id": 2, "name": "Sample shirt", "price": {"amount": 12000, "currency": "IQD"}},
+    {"id": 3, "name": "Sample lamp", "price": {"amount": 30000, "currency": "IQD"}}
+  ],
+  "page": 1,
+  "total": 3
+}

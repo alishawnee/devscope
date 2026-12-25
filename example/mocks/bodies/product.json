@@ -1,0 +1,7 @@
+{
+  "id": "{{request.pathParams.id}}",
+  "name": "Sample product {{request.pathParams.id}}",
+  "price": {"amount": 2500, "currency": "IQD"},
+  "seller": {"name": "{{fake.name}}", "phone": "{{fake.phone}}", "email": "{{fake.email}}"},
+  "createdAt": "{{now minus=30d}}"
+}

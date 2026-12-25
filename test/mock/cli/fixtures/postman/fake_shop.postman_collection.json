@@ -1,0 +1,96 @@
+{
+  "info": {
+    "_postman_id": "00000000-0000-4000-8000-000000000001",
+    "name": "Fake Shop",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Get product",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"}
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/products/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "products", ":id"],
+              "variable": [{"key": "id", "value": "7"}]
+            }
+          },
+          "response": [
+            {
+              "name": "Found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/products/7",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["v1", "products", "7"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {"key": "Content-Type", "value": "application/json"},
+                {"key": "X-Request-Id", "value": "req-1"},
+                {"key": "Set-Cookie", "value": "sid=abcdef0123456789abcdef; Path=/"}
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 7,\n  \"name\": \"Fake lamp\",\n  \"price\": 9.5\n}"
+            },
+            {
+              "name": "Missing",
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [{"key": "Content-Type", "value": "application/json"}],
+              "body": "{\"error\": \"not_found\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Create order",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"sku\": \"SKU-1\"}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "url": "{{baseUrl}}/v1/orders"
+          },
+          "response": [
+            {
+              "name": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [{"key": "Content-Type", "value": "application/json"}],
+              "body": "{\"id\": 501, \"contact\": \"omar.k@corpmail.org\", \"trace\": \"{{$guid}}\"}"
+            }
+          ]
+        },
+        {
+          "name": "Health",
+          "request": {"method": "GET", "url": "{{baseUrl}}/health"},
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {"key": "baseUrl", "value": "https://api.example.com"}
+  ]
+}

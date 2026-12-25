@@ -1,0 +1,12 @@
+id: products.get
+request:
+  method: GET
+  path: /v1/products/{id}
+responses:
+  - name: not_found
+    status: 404
+    when:
+      pathParams: {id: {oneOf: ["0", "999"]}}
+    body: {error: product_not_found, id: "{{request.pathParams.id}}"}
+  - name: ok
+    bodyFile: bodies/product.json

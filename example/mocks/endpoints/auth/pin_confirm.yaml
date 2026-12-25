@@ -1,0 +1,25 @@
+id: auth.pin_confirm
+description: >-
+  Confirms the PIN. Two wrong PINs answer 401; after that the account is
+  locked (423) until the state is reset.
+request:
+  method: POST
+  path: /v1/auth/pin/confirm
+state: pin_attempts
+responses:
+  - name: locked
+    status: 423
+    when:
+      state: {pin_attempts: {greaterThan: 1}}
+    body: {error: pin_locked, unlockAt: "{{now plus=30m}}"}
+  - name: ok
+    when:
+      body: {pin: "1234"}
+    body: {confirmed: true}
+    setState: reset
+  - name: wrong_pin
+    status: 401
+    body:
+      error: wrong_pin
+      attempt: "{{json state.pin_attempts}}"
+    setState: increment

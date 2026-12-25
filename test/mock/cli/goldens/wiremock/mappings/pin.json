@@ -1,0 +1,296 @@
+{
+  "mappings": [
+    {
+      "name": "pin / ok",
+      "priority": 13,
+      "scenarioName": "dev state attempts",
+      "requiredScenarioState": "Started",
+      "request": {
+        "method": "POST",
+        "urlPath": "/v1/pin",
+        "bodyPatterns": [
+          {
+            "matchesJsonPath": {
+              "expression": "$.pin",
+              "equalTo": "1234"
+            }
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "jsonBody": {
+          "ok": true
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "metadata": {
+        "dev": {
+          "endpoint": "pin",
+          "response": "ok"
+        }
+      }
+    },
+    {
+      "name": "pin / wrong",
+      "priority": 14,
+      "scenarioName": "dev state attempts",
+      "requiredScenarioState": "Started",
+      "newScenarioState": "attempts=1",
+      "request": {
+        "method": "POST",
+        "urlPath": "/v1/pin"
+      },
+      "response": {
+        "status": 401,
+        "body": "{\"attempt\":1}",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "transformers": [
+          "response-template"
+        ]
+      },
+      "metadata": {
+        "dev": {
+          "endpoint": "pin",
+          "response": "wrong"
+        }
+      }
+    },
+    {
+      "name": "pin / ok",
+      "priority": 13,
+      "scenarioName": "dev state attempts",
+      "requiredScenarioState": "attempts=1",
+      "newScenarioState": "Started",
+      "request": {
+        "method": "POST",
+        "urlPath": "/v1/pin",
+        "bodyPatterns": [
+          {
+            "matchesJsonPath": {
+              "expression": "$.pin",
+              "equalTo": "1234"
+            }
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "jsonBody": {
+          "ok": true
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "metadata": {
+        "dev": {
+          "endpoint": "pin",
+          "response": "ok"
+        }
+      }
+    },
+    {
+      "name": "pin / wrong",
+      "priority": 14,
+      "scenarioName": "dev state attempts",
+      "requiredScenarioState": "attempts=1",
+      "newScenarioState": "attempts=2",
+      "request": {
+        "method": "POST",
+        "urlPath": "/v1/pin"
+      },
+      "response": {
+        "status": 401,
+        "body": "{\"attempt\":2}",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "transformers": [
+          "response-template"
+        ]
+      },
+      "metadata": {
+        "dev": {
+          "endpoint": "pin",
+          "response": "wrong"
+        }
+      }
+    },
+    {
+      "name": "pin / locked",
+      "priority": 12,
+      "scenarioName": "dev state attempts",
+      "requiredScenarioState": "attempts=2",
+      "request": {
+        "method": "POST",
+        "urlPath": "/v1/pin"
+      },
+      "response": {
+        "status": 423,
+        "jsonBody": {
+          "error": "locked"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "metadata": {
+        "dev": {
+          "endpoint": "pin",
+          "response": "locked"
+        }
+      }
+    },
+    {
+      "name": "pin / ok",
+      "priority": 13,
+      "scenarioName": "dev state attempts",
+      "requiredScenarioState": "attempts=2",
+      "newScenarioState": "Started",
+      "request": {
+        "method": "POST",
+        "urlPath": "/v1/pin",
+        "bodyPatterns": [
+          {
+            "matchesJsonPath": {
+              "expression": "$.pin",
+              "equalTo": "1234"
+            }
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "jsonBody": {
+          "ok": true
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "metadata": {
+        "dev": {
+          "endpoint": "pin",
+          "response": "ok"
+        }
+      }
+    },
+    {
+      "name": "pin / wrong",
+      "priority": 14,
+      "scenarioName": "dev state attempts",
+      "requiredScenarioState": "attempts=2",
+      "newScenarioState": "attempts=3",
+      "request": {
+        "method": "POST",
+        "urlPath": "/v1/pin"
+      },
+      "response": {
+        "status": 401,
+        "body": "{\"attempt\":3}",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "transformers": [
+          "response-template"
+        ]
+      },
+      "metadata": {
+        "dev": {
+          "endpoint": "pin",
+          "response": "wrong"
+        }
+      }
+    },
+    {
+      "name": "pin / locked",
+      "priority": 12,
+      "scenarioName": "dev state attempts",
+      "requiredScenarioState": "attempts=3",
+      "request": {
+        "method": "POST",
+        "urlPath": "/v1/pin"
+      },
+      "response": {
+        "status": 423,
+        "jsonBody": {
+          "error": "locked"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "metadata": {
+        "dev": {
+          "endpoint": "pin",
+          "response": "locked"
+        }
+      }
+    },
+    {
+      "name": "pin / ok",
+      "priority": 13,
+      "scenarioName": "dev state attempts",
+      "requiredScenarioState": "attempts=3",
+      "newScenarioState": "Started",
+      "request": {
+        "method": "POST",
+        "urlPath": "/v1/pin",
+        "bodyPatterns": [
+          {
+            "matchesJsonPath": {
+              "expression": "$.pin",
+              "equalTo": "1234"
+            }
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "jsonBody": {
+          "ok": true
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "metadata": {
+        "dev": {
+          "endpoint": "pin",
+          "response": "ok"
+        }
+      }
+    },
+    {
+      "name": "pin / wrong",
+      "priority": 14,
+      "scenarioName": "dev state attempts",
+      "requiredScenarioState": "attempts=3",
+      "request": {
+        "method": "POST",
+        "urlPath": "/v1/pin"
+      },
+      "response": {
+        "status": 401,
+        "body": "{\"attempt\":3}",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "transformers": [
+          "response-template"
+        ]
+      },
+      "metadata": {
+        "dev": {
+          "endpoint": "pin",
+          "response": "wrong"
+        }
+      }
+    }
+  ]
+}

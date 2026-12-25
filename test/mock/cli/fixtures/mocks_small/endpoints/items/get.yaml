@@ -1,0 +1,18 @@
+id: items.get
+request:
+  method: GET
+  path: /v1/items/{id}
+responses:
+  - name: missing
+    status: 404
+    when:
+      pathParams: {id: "0"}
+    body: {error: not_found}
+  - name: ok
+    headers:
+      X-Item: "{{request.pathParams.id}}"
+    body:
+      id: "{{request.pathParams.id}}"
+      count: "{{json randomInt min=1 max=3}}"
+      phone: "{{fake.phone}}"
+      at: "{{now plus=5m}}"

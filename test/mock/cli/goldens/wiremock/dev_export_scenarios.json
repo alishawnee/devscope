@@ -1,0 +1,8 @@
+{
+  "scenarios": {
+    "locked": {
+      "dev scenario": "locked",
+      "dev state attempts": "attempts=2"
+    }
+  }
+}

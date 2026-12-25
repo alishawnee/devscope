@@ -1,0 +1,27 @@
+id: auth.otp_verify
+description: Checks the one-time code; three wrong codes block it.
+request:
+  method: POST
+  path: /v1/auth/otp/verify
+state: otp_attempts
+initialState: 0
+responses:
+  - name: blocked
+    status: 429
+    when:
+      state: {otp_attempts: {greaterThan: 2}}
+    body: {error: too_many_attempts, retryAfterSeconds: 300}
+  - name: ok
+    when:
+      body: {otp: "000000"}
+    body:
+      accessToken: "fake-access-{{uuid}}"
+      expiresIn: 3600
+      user: {name: "{{fake.name}}", phone: "{{fake.phone}}"}
+    setState: reset
+  - name: wrong_code
+    status: 401
+    body:
+      error: wrong_otp
+      attempts: "{{json state.otp_attempts}}"
+    setState: increment

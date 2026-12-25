@@ -1,0 +1,16 @@
+tags:
+  # Timing tests (test/redaction/redaction_performance_test.dart, the mock
+  # router's speed test): run them on their own with
+  # `flutter test --tags perf`; a slow CI retries them.
+  perf:
+    retry: 2
+  # Tests that listen on every network address (0.0.0.0): macOS asks to
+  # allow incoming connections, and some CI runners refuse. Pull request
+  # CI leaves them out with `--exclude-tags network`.
+  network:
+  # The pub.dev screenshot generator (test/screenshots/): it writes
+  # doc/screenshots/*.png, so a plain `flutter test` skips it. Make the
+  # images with tool/make_screenshots.sh, which runs
+  # `flutter test --tags screenshots --run-skipped test/screenshots`.
+  screenshots:
+    skip: "Writes doc/screenshots/*.png: run tool/make_screenshots.sh"

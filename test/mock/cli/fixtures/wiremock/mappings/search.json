@@ -1,0 +1,40 @@
+{
+  "mappings": [
+    {
+      "name": "all",
+      "request": {"method": "GET", "url": "/v1/search"},
+      "response": {"status": 200, "jsonBody": []}
+    },
+    {
+      "name": "arabic lamp",
+      "request": {"method": "GET", "url": "/v1/search?lang=ar&q=lamp"},
+      "response": {"status": 200, "jsonBody": [{"id": 1}]}
+    },
+    {
+      "name": "signed",
+      "priority": 1,
+      "request": {
+        "method": "GET",
+        "urlPath": "/v1/search",
+        "customMatcher": {"name": "signature"}
+      },
+      "response": {"status": 418}
+    },
+    {
+      "request": {"method": "GET", "urlPathPattern": "/static/[a-z]+\\.txt"},
+      "response": {"status": 200, "body": "file"}
+    },
+    {
+      "request": {"method": "GET", "urlPath": "/v1/down"},
+      "response": {"fault": "EMPTY_RESPONSE"}
+    },
+    {
+      "request": {"method": "GET", "urlPath": "/v1/live"},
+      "response": {"proxyBaseUrl": "https://api.example.com"}
+    },
+    {
+      "request": {"method": "ANY", "urlPattern": ".*"},
+      "response": {"status": 404}
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+openapi: 3.0.3
+info:
+  title: Fake Shop
+  version: 1.0.0
+servers:
+  - url: https://api.example.com/api
+paths:
+  /v1/products/{productId}:
+    get:
+      operationId: getProduct
+      tags: [products]
+      summary: One product
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          schema: {type: integer}
+      responses:
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "200":
+          description: The product
+          content:
+            application/json:
+              examples:
+                in_stock:
+                  summary: In stock
+                  value: {id: 7, name: Fake lamp, stock: 3}
+                sold_out:
+                  $ref: "#/components/examples/SoldOut"
+  /v1/orders:
+    post:
+      operationId: createOrder
+      tags: [orders]
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+components:
+  examples:
+    SoldOut:
+      value: {id: 7, name: Fake lamp, stock: 0}
+  schemas:
+    Error:
+      type: object
+      properties:
+        code: {type: string}
+    Item:
+      type: object
+      properties:
+        sku: {type: string}
+        quantity: {type: integer}
+    Order:
+      type: object
+      properties:
+        id: {type: integer}
+        status: {type: string, enum: [pending, paid]}
+        createdAt: {type: string, format: date-time}
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Item"

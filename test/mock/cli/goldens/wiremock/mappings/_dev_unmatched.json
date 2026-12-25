@@ -1,0 +1,22 @@
+{
+  "mappings": [
+    {
+      "name": "unmatched: 404",
+      "priority": 1019,
+      "request": {
+        "method": "ANY",
+        "urlPattern": ".*"
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\"error\":\"dev_mock_unmatched\",\"message\":\"No mock matches {{request.method}} {{request.path}}. Add an endpoint for it.\"}",
+        "transformers": [
+          "response-template"
+        ]
+      }
+    }
+  ]
+}

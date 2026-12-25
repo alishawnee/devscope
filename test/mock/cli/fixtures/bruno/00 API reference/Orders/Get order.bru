@@ -1,0 +1,44 @@
+meta {
+  name: Get order
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/{{apiVersion}}/orders/:id
+  body: none
+  auth: bearer
+}
+
+params:path {
+  id: 42
+}
+
+example {
+  name: Paid
+  request: {
+    url: {{baseUrl}}/{{apiVersion}}/orders/42
+    method: get
+    params:path: {
+      id: 42
+    }
+  }
+
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+
+    status: {
+      code: 200
+      text: OK
+    }
+
+    body: {
+      type: json
+      content: '''
+        {"id": 42, "status": "paid", "total": 12.5}
+      '''
+    }
+  }
+}

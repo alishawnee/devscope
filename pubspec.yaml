@@ -1,0 +1,78 @@
+name: devscope
+description: "In-app debug panel for Flutter: logs, masked network inspector and chaos, crashes, bug reports, UI, accessibility and device tools. Compiled out of release builds."
+version: 0.1.0
+homepage: https://github.com/alishawnee/devscope
+repository: https://github.com/alishawnee/devscope
+issue_tracker: https://github.com/alishawnee/devscope/issues
+topics:
+  - debug
+  - logging
+  - network
+  - inspector
+  - testing
+
+screenshots:
+  - description: "Debug panel home: build and environment, quick actions, and every tool with live counts of logs, calls, errors and crashes."
+    path: doc/screenshots/home.png
+  - description: "Network inspector: search and filter Dio calls by outcome; status, timing, injected faults and MOCK badges per call."
+    path: doc/screenshots/network_inspector.png
+  - description: "One network call: masked headers and bodies, timing and size; copy as cURL, share as HAR, mock or edit and resend it."
+    path: doc/screenshots/network_call.png
+  - description: "Network chaos: add latency, fail every request, or fail or mock single endpoints to test error states."
+    path: doc/screenshots/network_chaos.png
+  - description: "Mocks: YAML mocks served inside the app, with scenarios and a forced response per endpoint. Nothing leaves the device."
+    path: doc/screenshots/mocks.png
+  - description: "Bug report: annotate the screenshot (draw, hide personal data) and share it with masked logs, a HAR file and device info."
+    path: doc/screenshots/bug_report.png
+  - description: "UI and accessibility: text scale, RTL, color vision, tap target audit, touch indicators, layout bounds and repaints."
+    path: doc/screenshots/ui_accessibility.png
+
+environment:
+  # The Dart SDK bundled with Flutter 3.44.0, the Flutter floor.
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  dio: ">=5.2.0 <6.0.0"
+  # 5.1.9: Talker's screen shows the stack trace of a TalkerLog, which the
+  # Logs tool's masked copy of every error is.
+  talker_flutter: ">=5.1.9 <6.0.0"
+  # talker_flutter 5.4 and up build the Logs tool with material_ui widgets,
+  # which need material_ui's own texts and theme; the Logs tool gives them.
+  material_ui: ">=1.0.0 <2.0.0"
+  package_info_plus: ">=4.0.0 <12.0.0"
+  share_plus: ">=11.0.0 <14.0.0"
+  path_provider: ^2.0.0
+  permission_handler: ">=11.0.0 <14.0.0"
+  sensors_plus: ">=6.0.0 <8.0.0"
+  connectivity_plus: ">=6.0.0 <8.0.0"
+  battery_plus: ">=6.0.0 <8.0.0"
+  # 11.2.0: names the model of an iPhone (`iPhone 15 Pro`).
+  device_info_plus: ">=11.3.3 <14.0.0"
+  # Mocks: parses dev_mocks.yaml and endpoint files (pure Dart).
+  yaml: ^3.1.0
+  # @internal: members other libraries of the kit call, which are not part
+  # of its API. Flutter pins meta (1.18.0 in 3.44.0); any 1.11+ has the
+  # annotation.
+  meta: ^1.11.0
+  # The setup command joins the app's paths (flutter_test pins path, 1.9.1
+  # in 3.44.0).
+  path: ^1.8.0
+  # QA builds: the SHA-256 of the access PIN (pure Dart, from the Dart
+  # team).
+  crypto: ^3.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  # Only to test that DebugStateLog.watch follows the real libraries; apps
+  # using the kit do not download them.
+  bloc: ">=8.1.0 <10.0.0"
+  get: ^4.6.6
+  # Parses the setup generator's output in its tests. 10.0.2 is the lowest
+  # that resolves on the Flutter floor (3.44.0 pins meta 1.18.0, and
+  # analyzer 13.1.0 and up need meta 1.18.3 and up).
+  analyzer: ">=10.0.2 <15.0.0"

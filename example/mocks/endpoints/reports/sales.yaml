@@ -1,0 +1,11 @@
+id: reports.sales
+description: A slow report, to see loading states.
+request:
+  method: GET
+  path: /v1/reports/sales
+responses:
+  - name: ok
+    delay: 3s
+    body:
+      generatedAt: "{{json now format=epochMillis}}"
+      totals: {orders: 42, revenue: 1250000}

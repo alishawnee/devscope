@@ -1,0 +1,5 @@
+name: PIN locked
+description: The user already typed two wrong PINs; the next try is locked.
+state: {pin_attempts: 2}
+force:
+  auth.pin_confirm: locked

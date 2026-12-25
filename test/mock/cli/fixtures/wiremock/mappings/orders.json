@@ -1,0 +1,35 @@
+{
+  "mappings": [
+    {
+      "scenarioName": "Order flow",
+      "requiredScenarioState": "Started",
+      "newScenarioState": "paid",
+      "request": {"method": "POST", "urlPathTemplate": "/v1/orders/{order-id}/pay"},
+      "response": {"status": 202}
+    },
+    {
+      "name": "pending",
+      "scenarioName": "Order flow",
+      "requiredScenarioState": "Started",
+      "request": {"method": "GET", "urlPathTemplate": "/v1/orders/{order-id}"},
+      "response": {"status": 200, "body": "{\"status\": \"pending\"}"}
+    },
+    {
+      "name": "paid",
+      "scenarioName": "Order flow",
+      "requiredScenarioState": "paid",
+      "request": {"method": "GET", "urlPathTemplate": "/v1/orders/{order-id}"},
+      "response": {"status": 200, "bodyFileName": "orders/paid.json"}
+    },
+    {
+      "name": "missing",
+      "priority": 1,
+      "request": {
+        "method": "GET",
+        "urlPathTemplate": "/v1/orders/{order-id}",
+        "pathParameters": {"order-id": {"or": [{"equalTo": "0"}, {"equalTo": "999"}]}}
+      },
+      "response": {"status": 404}
+    }
+  ]
+}

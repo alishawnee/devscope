@@ -1,0 +1,158 @@
+# Checks every push and pull request the way pub.dev and the release do.
+#
+# Actions are pinned to exact release tags; pin them to commit SHAs too if
+# the repository's policy asks for it (Dependabot can keep them current).
+name: CI
+
+on:
+  push:
+    branches: [main, pubdev-release]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The lowest pana score (of 160) a change may bring the package to.
+  PANA_MIN_SCORE: 150
+
+jobs:
+  check:
+    name: Format, analyze and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: subosito/flutter-action@v2.16.0
+        with:
+          channel: stable
+          cache: true
+      - run: flutter --version
+      - run: flutter pub get
+      - name: Check formatting
+        run: >-
+          dart format --output=none --set-exit-if-changed
+          lib test bin example/lib example/test
+      - name: Analyze
+        run: flutter analyze --fatal-infos
+      - name: Analyze and test the example
+        working-directory: example
+        run: |
+          flutter pub get
+          flutter analyze --fatal-infos
+          flutter test
+      - name: Check that the example's generated mocks are up to date
+        working-directory: example
+        run: |
+          dart run devscope:mock validate
+          dart run devscope:mock export dart
+          git diff --exit-code -- lib/debug/dev_mocks.g.dart
+      # Pull requests leave out the tests that listen on 0.0.0.0
+      # (dart_test.yaml, tag "network"); pushes run every test.
+      - name: Test (pull request)
+        if: github.event_name == 'pull_request'
+        run: >-
+          flutter test --exclude-tags network
+          --file-reporter json:test-results.json
+      - name: Test
+        if: github.event_name != 'pull_request'
+        run: flutter test --file-reporter json:test-results.json
+      # The test log groups thousands of lines; on failure, list just the
+      # failed tests with their errors, at the end of the log.
+      - name: Failed tests
+        if: failure()
+        run: |
+          [ -f test-results.json ] || exit 0
+          jq -rs '
+            (map(select(.type == "testStart")) | map({key: (.test.id | tostring), value: .test}) | from_entries) as $tests
+            | map(select(.type == "error"))[]
+            | $tests[(.testID | tostring)] as $t
+            | "\n❌ \($t.name)\n   \($t.url // $t.root_url // "" | sub("^file://.*?/test/"; "test/"))\n\(.error)\n\(.stackTrace | split("\n")[0:6] | join("\n"))"
+          ' test-results.json
+
+  release-build:
+    name: Release build leaves the kit out
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-java@v4.7.0
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@v2.16.0
+        with:
+          channel: stable
+          cache: true
+      # The example keeps no platform folders: the Android one is made here.
+      - name: Build the example in release mode
+        working-directory: example
+        run: |
+          flutter create --platforms=android --project-name devscope_example .
+          flutter build apk --release
+      - name: Check the APK
+        run: >-
+          bash tool/check_release_excludes_debug_kit.sh
+          example/build/app/outputs/flutter-apk/app-release.apk
+          ExampleApp
+
+  pana:
+    name: pana score
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: subosito/flutter-action@v2.16.0
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      # pana converts the pubspec screenshots to WebP with cwebp, webpinfo
+      # and gif2webp, as pub.dev does; without them the screenshots check
+      # scores 0 of 10.
+      - name: Install the WebP tools
+        run: sudo apt-get update && sudo apt-get install -y webp
+      - run: dart pub global activate pana
+      - name: Score the package
+        run: |
+          dart pub global run pana --no-warning --json . > pana.json
+          granted="$(jq '.scores.grantedPoints' pana.json)"
+          max="$(jq '.scores.maxPoints' pana.json)"
+          echo "pana: ${granted} / ${max} (minimum ${PANA_MIN_SCORE})"
+          if [ "${granted}" -lt "${PANA_MIN_SCORE}" ]; then
+            jq -r '.report.sections[] | "## \(.title)\n\(.summary)"' pana.json
+            exit 1
+          fi
+
+  lower-bounds:
+    name: Lowest allowed dependencies
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4.2.2
+      # The floor of pubspec.yaml (environment: flutter: ">=3.44.0").
+      - uses: subosito/flutter-action@v2.16.0
+        with:
+          flutter-version: 3.44.0
+          channel: stable
+          cache: true
+      - name: Downgrade, analyze and test
+        run: bash tool/check_lower_bounds.sh
+
+  publish-dry-run:
+    name: Publish dry run
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: subosito/flutter-action@v2.16.0
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter pub publish --dry-run
